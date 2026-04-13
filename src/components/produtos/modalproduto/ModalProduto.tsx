@@ -6,7 +6,7 @@ function ModalProduto() {
     return (
         <Popup
             trigger={
-                <button className=' px-4 py-2 hover:bg-white hover:text-indigo-800'>
+                <button className='px-4 py-2 hover:underline'>
                     Cadastrar Produto
                 </button>
             }
