@@ -6,7 +6,7 @@ import { buscar, deletar } from '../../../service/Service'
 function DeletarCategoria() {
     const navigate = useNavigate()
     const { id } = useParams<{ id: string }>()
-    const [categoria, setCategoria] = useState<Categoria>({ id: 0, tipo: '' })
+    const [categoria, setCategoria] = useState<Categoria>({ id: 0, nome: '', produto: [] })
 
     async function buscarCategoriaById(id: string) {
         await buscar(`/categorias/${id}`, setCategoria)
@@ -27,20 +27,38 @@ function DeletarCategoria() {
     }
 
     return (
-        <div className='container mx-auto flex flex-col items-center my-4'>
-            <h1 className='text-3xl my-4'>Deletar Categoria</h1>
-            <p className='text-xl'>Tem certeza que deseja deletar a categoria <b>{categoria.tipo}</b>?</p>
-            <div className='flex gap-4 mt-4'>
-                <button
-                    onClick={() => navigate('/categorias')}
-                    className='bg-slate-400 text-white rounded py-2 px-4 hover:bg-slate-600'>
-                    Cancelar
-                </button>
-                <button
-                    onClick={deletarCategoria}
-                    className='bg-red-500 text-white rounded py-2 px-4 hover:bg-red-700'>
-                    Deletar
-                </button>
+        <div className='flex justify-center w-full my-8'>
+            <div className='flex flex-col items-center gap-6 w-full max-w-md'>
+                
+                <h1 className='text-3xl font-bold text-indigo-900'>
+                    Deletar categoria
+                </h1>
+                <p className='text-lg text-center'>
+                    Você tem certeza de que deseja apagar a categoria a seguir?
+                </p>
+
+                <div className='flex flex-col w-full rounded-lg overflow-hidden border border-indigo-300'>
+                    <div className='bg-indigo-800 text-white font-bold text-xl py-3 px-6'>
+                        Categoria
+                    </div>
+                    <div className='bg-white text-xl py-4 px-6'>
+                        {categoria.nome}
+                    </div>
+                </div>
+
+                <div className='flex w-full gap-0 rounded-lg overflow-hidden'>
+                    <button
+                        onClick={() => navigate('/categorias')}
+                        className='w-full bg-red-400 hover:bg-red-600 text-white text-2xl py-3 flex items-center justify-center transition-colors'>
+                        ✕
+                    </button>
+                    <button
+                        onClick={deletarCategoria}
+                        className='w-full bg-indigo-400 hover:bg-indigo-600 text-white text-2xl py-3 flex items-center justify-center transition-colors'>
+                        ✓
+                    </button>
+                </div>
+
             </div>
         </div>
     )
