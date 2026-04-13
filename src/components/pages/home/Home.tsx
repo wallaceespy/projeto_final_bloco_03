@@ -14,7 +14,7 @@ function Home() {
                         />
                     </div>
 
-                    <div className="flex flex-col gap-4 items-center justify-center py-4 text-center md:text-left order-last md:order-first">
+                    <div className="flex flex-col gap-4 items-center justify-center py-4 text-center order-last md:order-first">
                         <h2 className='text-3xl md:text-5xl font-bold text-black'>
                             Bem Vindo à FarmaDev! 💊
                         </h2>
@@ -22,14 +22,12 @@ function Home() {
                             Sua saúde em primeiro lugar. Encontre os melhores medicamentos e produtos farmacêuticos!
                         </p>
 
-                        <div className="flex justify-around gap-4">
-                            <Link
-                                to='/categorias'
-                                className='rounded text-white bg-indigo-900 py-2 px-4 hover:bg-indigo-700 transition-colors'
-                            >
-                                Ver Categorias
-                            </Link>
-                        </div>
+                        <Link
+                            to='/categorias'
+                            className='rounded-lg text-white bg-indigo-900 py-3 px-10 text-xl font-bold hover:bg-indigo-700 transition-all shadow-lg hover:scale-105 active:scale-95 text-center w-3xs'
+                        >
+                            Ver Categorias
+                        </Link>
                     </div>
 
                 </div>

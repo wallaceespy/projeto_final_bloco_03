@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { MagnifyingGlass, ShoppingCart, User } from "@phosphor-icons/react";
 import { useState } from "react";
+import ModalProduto from "../produtos/modalproduto/ModalProduto";
 
 function Navbar() {
     const [busca, setBusca] = useState('');
@@ -29,7 +30,9 @@ function Navbar() {
 
                     <div className='flex items-center gap-4 whitespace-nowrap'>
                         <Link to='/categorias' className='hover:underline'>Categorias</Link>
-                        <Link to='/cadastrarcategoria' className='hover:underline'>Nova Categoria</Link>
+                        <Link to='/cadastrarcategoria' className='hover:underline'>Cadastrar Categoria</Link>
+                        <Link to='/produtos' className='hover:underline'>Produtos</Link>
+                        <ModalProduto />
                         <Link to='/perfil' className='hover:underline flex items-center gap-1'>
                             <User size={16} />
                             Perfil
